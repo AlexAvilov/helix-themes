@@ -1,0 +1,82 @@
+{
+  "name": "grove",
+  "label": "Grove",
+  "tagline": "Forest floor warmth \u2014 olive undertone, quiet intensity",
+  "text": {
+    "fg": "#d0cec4",
+    "text": "#c4c2b8",
+    "subtle": "#a2a096",
+    "subtle_bright": "#b0aea2",
+    "operator": "#a8a69c",
+    "muted": "#908e84",
+    "muted_bright": "#9a988e",
+    "muted_dim": "#7a7868"
+  },
+  "accents": {
+    "red": "#de8098",
+    "orange": "#d8884e",
+    "yellow": "#BEAF50",
+    "green": "#8aae68",
+    "teal": "#56b8a8",
+    "blue": "#6cb6d8",
+    "indigo": "#8898d0",
+    "purple": "#b880c0",
+    "member": "#a09c8e"
+  },
+  "variants": {
+    "cool": {
+      "label": "Grove Stone",
+      "desc": "Neutral offset \u2014 cooler olive, crisp edge",
+      "bg_dark": "#151615",
+      "mantle": "#191a19",
+      "bg": "#1d1e1d",
+      "surface0": "#252625",
+      "surface1": "#313231",
+      "surface2": "#3d3e3d",
+      "cursorline": "#232423",
+      "cursorline_dim": "#202120",
+      "selection": "#2e3040",
+      "selection_bright": "#343a4c",
+      "match_bg": "#3a3828",
+      "highlight": "#2e3240",
+      "menu_sel": "#2a2c2c",
+      "linenr": "#424340"
+    },
+    "balanced": {
+      "label": "Grove",
+      "desc": "Natural olive \u2014 forest floor warmth",
+      "bg_dark": "#161713",
+      "mantle": "#1a1b17",
+      "bg": "#1e1f1b",
+      "surface0": "#262723",
+      "surface1": "#32332f",
+      "surface2": "#3e3f3b",
+      "cursorline": "#242521",
+      "cursorline_dim": "#21221e",
+      "selection": "#3a3225",
+      "selection_bright": "#4c3e2a",
+      "match_bg": "#3a3528",
+      "highlight": "#383422",
+      "menu_sel": "#302e24",
+      "linenr": "#484940"
+    },
+    "warm": {
+      "label": "Grove Loam",
+      "desc": "Deep warmth \u2014 twilight forest floor",
+      "bg_dark": "#181712",
+      "mantle": "#1c1b16",
+      "bg": "#201f1a",
+      "surface0": "#282722",
+      "surface1": "#34332e",
+      "surface2": "#403f3a",
+      "cursorline": "#262520",
+      "cursorline_dim": "#23221d",
+      "selection": "#3c3224",
+      "selection_bright": "#4e3e2a",
+      "match_bg": "#3c3528",
+      "highlight": "#3a3422",
+      "menu_sel": "#323028",
+      "linenr": "#4a4940"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 524" width="620" height="524">
+<defs><clipPath id="grovewarm"><rect width="620" height="524" rx="8"/></clipPath></defs>
+<g clip-path="url(#grovewarm)">
+<rect width="620" height="524" fill="#201f1a"/>
+<rect width="620" height="36" fill="#181712"/>
+<circle cx="18" cy="18" r="5.5" fill="#de8098" opacity="0.7"/>
+<circle cx="34" cy="18" r="5.5" fill="#d8884e" opacity="0.7"/>
+<circle cx="50" cy="18" r="5.5" fill="#8aae68" opacity="0.7"/>
+<text x="310" y="22" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Courier,monospace" font-size="11" fill="#908e84" text-anchor="middle">main.go — grove loam</text>
+<rect y="326" width="620" height="20" fill="#262520"/>
+<text x="40" y="60" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Courier,monospace" font-size="13" fill="#4a4940" text-anchor="end">1</text>
+<text x="52" y="60" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Courier,monospace" font-size="13"><tspan fill="#8898d0">package</tspan><tspan fill="#c4c2b8"> main</tspan></text>
+<text x="40" y="80" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Courier,monospace" font-size="13" fill="#4a4940" text-anchor="end">2</text>
+<text x="40" y="100" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Courier,monospace" font-size="13" fill="#4a4940" text-anchor="end">3</text>
+<text x="52" y="100" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Courier,monospace" font-size="13"><tspan fill="#8898d0" font-style="italic">import</tspan><tspan fill="#8aae68"> "fmt"</tspan></text>
+<text x="40" y="120" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Courier,monospace" font-size="13" fill="#4a4940" text-anchor="end">4</text>
+<text x="40" y="140" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Courier,monospace" font-size="13" fill="#4a4940" text-anchor="end">5</text>
+<text x="52" y="140" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Courier,monospace" font-size="13"><tspan fill="#908e84" font-style="italic">// Server handles HTTP requests</tspan></text>
+<text x="40" y="160" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Courier,monospace" font-size="13" fill="#4a4940" text-anchor="end">6</text>
+<text x="52" y="160" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Courier,monospace" font-size="13"><tspan fill="#8898d0">type</tspan><tspan fill="#BEAF50" font-weight="bold"> Server</tspan><tspan fill="#8898d0"> struct</tspan><tspan fill="#a2a096"> {</tspan></text>
+<text x="40" y="180" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Courier,monospace" font-size="13" fill="#4a4940" text-anchor="end">7</text>
+<text x="52" y="180" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Courier,monospace" font-size="13"><tspan fill="#a09c8e">    Port</tspan><tspan fill="#BEAF50"> int</tspan></text>
+<text x="40" y="200" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Courier,monospace" font-size="13" fill="#4a4940" text-anchor="end">8</text>
+<text x="52" y="200" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Courier,monospace" font-size="13"><tspan fill="#a09c8e">    Host</tspan><tspan fill="#BEAF50"> string</tspan></text>
+<text x="40" y="220" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Courier,monospace" font-size="13" fill="#4a4940" text-anchor="end">9</text>
+<text x="52" y="220" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Courier,monospace" font-size="13"><tspan fill="#a2a096">}</tspan></text>
+<text x="40" y="240" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Courier,monospace" font-size="13" fill="#4a4940" text-anchor="end">10</text>
+<text x="40" y="260" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Courier,monospace" font-size="13" fill="#4a4940" text-anchor="end">11</text>
+<text x="52" y="260" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Courier,monospace" font-size="13"><tspan fill="#8898d0">func</tspan><tspan fill="#6cb6d8"> New</tspan><tspan fill="#a2a096">(</tspan><tspan fill="#c4c2b8" font-style="italic">port</tspan><tspan fill="#BEAF50"> int</tspan><tspan fill="#a2a096">)</tspan><tspan fill="#a8a69c"> *</tspan><tspan fill="#BEAF50" font-weight="bold">Server</tspan><tspan fill="#a2a096"> {</tspan></text>
+<text x="40" y="280" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Courier,monospace" font-size="13" fill="#4a4940" text-anchor="end">12</text>
+<text x="52" y="280" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Courier,monospace" font-size="13"><tspan fill="#8898d0" font-weight="bold">    return</tspan><tspan fill="#a8a69c"> &amp;</tspan><tspan fill="#BEAF50" font-weight="bold">Server</tspan><tspan fill="#a2a096">{</tspan><tspan fill="#a09c8e">Port</tspan><tspan fill="#a2a096">:</tspan><tspan fill="#c4c2b8"> port</tspan><tspan fill="#a2a096">}</tspan></text>
+<text x="40" y="300" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Courier,monospace" font-size="13" fill="#4a4940" text-anchor="end">13</text>
+<text x="52" y="300" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Courier,monospace" font-size="13"><tspan fill="#a2a096">}</tspan></text>
+<text x="40" y="320" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Courier,monospace" font-size="13" fill="#4a4940" text-anchor="end">14</text>
+<text x="40" y="340" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Courier,monospace" font-size="13" fill="#d8884e" text-anchor="end" font-weight="bold">15</text>
+<text x="52" y="340" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Courier,monospace" font-size="13"><tspan fill="#8898d0">func</tspan><tspan fill="#a2a096"> (</tspan><tspan fill="#c4c2b8" font-style="italic">s</tspan><tspan fill="#a8a69c"> *</tspan><tspan fill="#BEAF50" font-weight="bold">Server</tspan><tspan fill="#a2a096">)</tspan><tspan fill="#56b8a8"> Start</tspan><tspan fill="#a2a096">()</tspan><tspan fill="#BEAF50"> error</tspan><tspan fill="#a2a096"> {</tspan></text>
+<text x="40" y="360" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Courier,monospace" font-size="13" fill="#4a4940" text-anchor="end">16</text>
+<text x="52" y="360" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Courier,monospace" font-size="13"><tspan fill="#8898d0" font-style="italic">    if</tspan><tspan fill="#c4c2b8"> s</tspan><tspan fill="#a2a096">.</tspan><tspan fill="#a09c8e">Port</tspan><tspan fill="#a8a69c"> &lt;</tspan><tspan fill="#b880c0"> 1</tspan><tspan fill="#a2a096"> {</tspan></text>
+<text x="40" y="380" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Courier,monospace" font-size="13" fill="#4a4940" text-anchor="end">17</text>
+<text x="52" y="380" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Courier,monospace" font-size="13"><tspan fill="#8898d0" font-weight="bold">        return</tspan><tspan fill="#BEAF50" font-style="italic"> fmt</tspan><tspan fill="#a2a096">.</tspan><tspan fill="#56b8a8">Errorf</tspan><tspan fill="#a2a096">(</tspan><tspan fill="#8aae68">"invalid port"</tspan><tspan fill="#a2a096">)</tspan></text>
+<text x="40" y="400" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Courier,monospace" font-size="13" fill="#4a4940" text-anchor="end">18</text>
+<text x="52" y="400" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Courier,monospace" font-size="13"><tspan fill="#a2a096">    }</tspan></text>
+<text x="40" y="420" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Courier,monospace" font-size="13" fill="#4a4940" text-anchor="end">19</text>
+<text x="52" y="420" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Courier,monospace" font-size="13"><tspan fill="#c4c2b8">    s</tspan><tspan fill="#a2a096">.</tspan><tspan fill="#a09c8e">Host</tspan><tspan fill="#a8a69c"> =</tspan><tspan fill="#8aae68"> "localhost"</tspan></text>
+<text x="40" y="440" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Courier,monospace" font-size="13" fill="#4a4940" text-anchor="end">20</text>
+<text x="52" y="440" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Courier,monospace" font-size="13"><tspan fill="#BEAF50" font-style="italic">    fmt</tspan><tspan fill="#a2a096">.</tspan><tspan fill="#56b8a8">Println</tspan><tspan fill="#a2a096">(</tspan><tspan fill="#8aae68">"ready on"</tspan><tspan fill="#a2a096">,</tspan><tspan fill="#c4c2b8"> s</tspan><tspan fill="#a2a096">.</tspan><tspan fill="#a09c8e">Port</tspan><tspan fill="#a2a096">)</tspan></text>
+<text x="40" y="460" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Courier,monospace" font-size="13" fill="#4a4940" text-anchor="end">21</text>
+<text x="52" y="460" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Courier,monospace" font-size="13"><tspan fill="#8898d0" font-weight="bold">    return</tspan><tspan fill="#b880c0" font-weight="bold"> nil</tspan></text>
+<text x="40" y="480" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Courier,monospace" font-size="13" fill="#4a4940" text-anchor="end">22</text>
+<text x="52" y="480" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Courier,monospace" font-size="13"><tspan fill="#a2a096">}</tspan></text>
+<rect y="496" width="620" height="28" fill="#282722"/>
+<rect y="496" width="52" height="28" fill="#BEAF50"/>
+<text x="26" y="514" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Courier,monospace" font-size="13" font-weight="bold" fill="#181712" text-anchor="middle">NOR</text>
+<text x="62" y="514" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Courier,monospace" font-size="13" fill="#c4c2b8">main.go</text>
+<text x="606" y="514" font-family="'SFMono-Regular',Consolas,'Liberation Mono',Menlo,Courier,monospace" font-size="13" fill="#908e84" text-anchor="end">15:1</text>
+<rect x="0.5" y="0.5" width="619" height="523" fill="none" stroke="#403f3a" stroke-width="1" rx="8"/>
+</g>
+</svg>

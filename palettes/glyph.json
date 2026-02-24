@@ -1,0 +1,82 @@
+{
+  "name": "glyph",
+  "label": "Glyph",
+  "tagline": "Neutral precision — maximum color discrimination",
+  "text": {
+    "fg": "#d2d4d6",
+    "text": "#c6c8ca",
+    "subtle": "#9ea0a2",
+    "subtle_bright": "#aeb0b2",
+    "operator": "#a6a8aa",
+    "muted": "#8a8c8e",
+    "muted_bright": "#949698",
+    "muted_dim": "#6e7276"
+  },
+  "accents": {
+    "red": "#e27474",
+    "orange": "#e0944c",
+    "yellow": "#ccc55e",
+    "green": "#82c872",
+    "teal": "#5AC4AE",
+    "blue": "#6CA4E5",
+    "indigo": "#8e88e0",
+    "purple": "#d580db",
+    "member": "#9e9880"
+  },
+  "variants": {
+    "cool": {
+      "label": "Glyph Steel",
+      "desc": "Subtle cool undertone — crisp, modern",
+      "bg_dark": "#0f1012",
+      "mantle": "#121416",
+      "bg": "#17191c",
+      "surface0": "#1e2124",
+      "surface1": "#25282d",
+      "surface2": "#2d3137",
+      "cursorline": "#212326",
+      "cursorline_dim": "#1e2022",
+      "selection": "#222639",
+      "selection_bright": "#282e48",
+      "match_bg": "#4f4322",
+      "highlight": "#213045",
+      "menu_sel": "#262a31",
+      "linenr": "#44474b"
+    },
+    "balanced": {
+      "label": "Glyph",
+      "desc": "True neutral — the reference dark theme",
+      "bg_dark": "#111111",
+      "mantle": "#141414",
+      "bg": "#1a1a1a",
+      "surface0": "#212121",
+      "surface1": "#292929",
+      "surface2": "#323232",
+      "cursorline": "#252525",
+      "cursorline_dim": "#212121",
+      "selection": "#332E26",
+      "selection_bright": "#423828",
+      "match_bg": "#4f4322",
+      "highlight": "#213045",
+      "menu_sel": "#2d2a2a",
+      "linenr": "#474747"
+    },
+    "warm": {
+      "label": "Glyph Sand",
+      "desc": "Subtle warm undertone — softer neutral",
+      "bg_dark": "#12110f",
+      "mantle": "#161513",
+      "bg": "#1c1a17",
+      "surface0": "#24221e",
+      "surface1": "#2c2926",
+      "surface2": "#36322e",
+      "cursorline": "#262422",
+      "cursorline_dim": "#22201f",
+      "selection": "#393622",
+      "selection_bright": "#484328",
+      "match_bg": "#4f4322",
+      "highlight": "#213045",
+      "menu_sel": "#302c27",
+      "linenr": "#4a4845"
+    }
+  }
+}

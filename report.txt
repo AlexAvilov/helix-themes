@@ -1,0 +1,112 @@
+========================================================================
+  THEME VALIDATION REPORT
+========================================================================
+
+
+────────────────────────────────────────────────────────────────────────
+  Brume: Cool atmosphere — morning mist clarity
+────────────────────────────────────────────────────────────────────────
+
+  ✓ 103 checks passed
+  ★ ALL CHECKS PASSED
+
+  Accent hue distribution:
+    red      #E5757E  H=355.2°  L=67.8  CR= 5.5:1  blue=0.267
+    orange   #DA8558  H= 20.8°  L=60.0  CR= 5.7:1  blue=0.200
+    yellow   #C8B468  H= 47.5°  L=59.6  CR= 7.7:1  blue=0.215
+    green    #8BBF72  H=100.5°  L=59.8  CR= 7.4:1  blue=0.257
+    teal     #5DC0AA  H=166.7°  L=55.9  CR= 7.3:1  blue=0.374
+    blue     #6AADE0  H=205.9°  L=64.7  CR= 6.6:1  blue=0.445
+    indigo   #9090E8  H=240.0°  L=73.7  CR= 5.6:1  blue=0.446
+    purple   #D590C8  H=311.3°  L=70.0  CR= 6.6:1  blue=0.359
+    member   #B0A48C  H= 40.0°  L=62.0  CR= 6.5:1  blue=0.292
+
+  Blue light analysis:
+    fg            #D4D8E0  blue=0.344  [COOL]
+    text          #CDD2DA  blue=0.344  [COOL]
+    muted         #8A94A6  blue=0.367  [COOL]
+    bg(cool    ) #1B2027  blue=0.398  [COOL]
+    bg(balanced) #1E2228  blue=0.385  [COOL]
+    bg(warm    ) #212328  blue=0.370  [COOL]
+
+────────────────────────────────────────────────────────────────────────
+  Glyph: Neutral precision — maximum color discrimination
+────────────────────────────────────────────────────────────────────────
+
+  ✓ 103 checks passed
+  ★ ALL CHECKS PASSED
+
+  Accent hue distribution:
+    red      #e27474  H=  0.0°  L=67.1  CR= 5.8:1  blue=0.253
+    orange   #e0944c  H= 29.2°  L=58.8  CR= 7.1:1  blue=0.170
+    yellow   #ccc55e  H= 56.2°  L=58.4  CR= 9.7:1  blue=0.190
+    green    #82c872  H=108.8°  L=61.6  CR= 8.7:1  blue=0.257
+    teal     #5AC4AE  H=167.5°  L=56.1  CR= 8.2:1  blue=0.378
+    blue     #6CA4E5  H=212.2°  L=66.1  CR= 6.7:1  blue=0.457
+    indigo   #8e88e0  H=244.1°  L=70.6  CR= 5.6:1  blue=0.446
+    purple   #d580db  H=296.0°  L=68.0  CR= 6.6:1  blue=0.391
+    member   #9e9880  H= 48.0°  L=56.1  CR= 6.0:1  blue=0.292
+
+  Blue light analysis:
+    fg            #d2d4d6  blue=0.336  [NEUTRAL]
+    text          #c6c8ca  blue=0.337  [NEUTRAL]
+    muted         #8a8c8e  blue=0.338  [NEUTRAL]
+    bg(cool    ) #17191c  blue=0.368  [COOL]
+    bg(balanced) #1a1a1a  blue=0.333  [NEUTRAL]
+    bg(warm    ) #1c1a17  blue=0.299  [WARM]
+
+────────────────────────────────────────────────────────────────────────
+  Grove: Forest floor warmth — olive undertone, quiet intensity
+────────────────────────────────────────────────────────────────────────
+
+  ✓ 103 checks passed
+  ★ ALL CHECKS PASSED
+
+  Accent hue distribution:
+    red      #de8098  H=344.7°  L=68.6  CR= 6.0:1  blue=0.303
+    orange   #d8884e  H= 25.2°  L=57.6  CR= 6.0:1  blue=0.181
+    yellow   #BEAF50  H= 51.8°  L=52.9  CR= 7.4:1  blue=0.180
+    green    #8aae68  H= 90.9°  L=54.5  CR= 6.6:1  blue=0.250
+    teal     #56b8a8  H=170.2°  L=52.9  CR= 7.0:1  blue=0.384
+    blue     #6cb6d8  H=198.9°  L=63.5  CR= 7.4:1  blue=0.427
+    indigo   #8898d0  H=226.7°  L=67.5  CR= 5.9:1  blue=0.419
+    purple   #b880c0  H=292.5°  L=62.7  CR= 5.4:1  blue=0.381
+    member   #a09c8e  H= 46.7°  L=59.2  CR= 6.0:1  blue=0.310
+
+  Blue light analysis:
+    fg            #d0cec4  blue=0.321  [WARM]
+    text          #c4c2b8  blue=0.321  [WARM]
+    muted         #908e84  blue=0.316  [WARM]
+    bg(cool    ) #1d1e1d  blue=0.330  [WARM]
+    bg(balanced) #1e1f1b  blue=0.307  [WARM]
+    bg(warm    ) #201f1a  blue=0.292  [WARM]
+
+────────────────────────────────────────────────────────────────────────
+  Lull: Warm comfort for extended night sessions
+────────────────────────────────────────────────────────────────────────
+
+  ✓ 103 checks passed
+  ★ ALL CHECKS PASSED
+
+  Accent hue distribution:
+    red      #E87878  H=  0.0°  L=69.0  CR= 5.6:1  blue=0.254
+    orange   #DB9057  H= 25.9°  L=60.0  CR= 6.1:1  blue=0.193
+    yellow   #D0C044  H= 53.1°  L=54.1  CR= 8.5:1  blue=0.145
+    green    #96C478  H= 96.3°  L=62.0  CR= 7.9:1  blue=0.258
+    teal     #58B8AA  H=171.2°  L=53.3  CR= 6.7:1  blue=0.385
+    blue     #5EA0D8  H=207.5°  L=60.8  CR= 5.7:1  blue=0.460
+    indigo   #A494DA  H=253.7°  L=71.8  CR= 5.9:1  blue=0.411
+    purple   #CC88C6  H=305.3°  L=66.7  CR= 6.0:1  blue=0.368
+    member   #9A9488  H= 40.0°  L=56.9  CR= 5.3:1  blue=0.311
+
+  Blue light analysis:
+    fg            #E4D8C2  blue=0.304  [WARM]
+    text          #DCCAA8  blue=0.285  [WARM]
+    muted         #9E8C66  blue=0.255  [WARM]
+    bg(cool    ) #21221C  blue=0.295  [WARM]
+    bg(balanced) #25221D  blue=0.290  [WARM]
+    bg(warm    ) #27221C  blue=0.277  [WARM]
+
+========================================================================
+  TOTALS: 412 passed, 0 failed
+========================================================================

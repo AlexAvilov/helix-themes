@@ -1,0 +1,82 @@
+{
+  "name": "brume",
+  "label": "Brume",
+  "tagline": "Cool atmosphere \u2014 morning mist clarity",
+  "text": {
+    "fg": "#D4D8E0",
+    "text": "#CDD2DA",
+    "subtle": "#ABB2BF",
+    "subtle_bright": "#B8BEC9",
+    "operator": "#B5BAC5",
+    "muted": "#8A94A6",
+    "muted_bright": "#9AA4B4",
+    "muted_dim": "#7A8496"
+  },
+  "accents": {
+    "red": "#E5757E",
+    "orange": "#DA8558",
+    "yellow": "#C8B468",
+    "green": "#8BBF72",
+    "teal": "#5DC0AA",
+    "blue": "#6AADE0",
+    "indigo": "#9090E8",
+    "purple": "#D590C8",
+    "member": "#B0A48C"
+  },
+  "variants": {
+    "cool": {
+      "label": "Brume Deep",
+      "desc": "Maximum cool \u2014 deep ocean slate",
+      "bg_dark": "#14181E",
+      "mantle": "#181C22",
+      "bg": "#1B2027",
+      "surface0": "#22272F",
+      "surface1": "#292F37",
+      "surface2": "#303640",
+      "cursorline": "#232830",
+      "cursorline_dim": "#1F2429",
+      "selection": "#293546",
+      "selection_bright": "#2D3B53",
+      "match_bg": "#313B53",
+      "highlight": "#34404F",
+      "menu_sel": "#232B3A",
+      "linenr": "#40485A"
+    },
+    "balanced": {
+      "label": "Brume",
+      "desc": "Cool atmospheric default \u2014 morning clarity",
+      "bg_dark": "#171A1F",
+      "mantle": "#1B1E23",
+      "bg": "#1E2228",
+      "surface0": "#242930",
+      "surface1": "#2B3038",
+      "surface2": "#323840",
+      "cursorline": "#252A32",
+      "cursorline_dim": "#22272C",
+      "selection": "#2C3444",
+      "selection_bright": "#303B53",
+      "match_bg": "#343E53",
+      "highlight": "#37414F",
+      "menu_sel": "#262D3B",
+      "linenr": "#424A5A"
+    },
+    "warm": {
+      "label": "Brume Haze",
+      "desc": "Slightly warmer \u2014 afternoon light through fog",
+      "bg_dark": "#1A1B20",
+      "mantle": "#1D2022",
+      "bg": "#212328",
+      "surface0": "#272A2F",
+      "surface1": "#2E3137",
+      "surface2": "#353940",
+      "cursorline": "#282C32",
+      "cursorline_dim": "#24282C",
+      "selection": "#2E3444",
+      "selection_bright": "#32394C",
+      "match_bg": "#373E4C",
+      "highlight": "#39414C",
+      "menu_sel": "#29303C",
+      "linenr": "#454A5A"
+    }
+  }
+}

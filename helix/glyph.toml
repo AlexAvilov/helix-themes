@@ -1,0 +1,275 @@
+# Glyph — True neutral — the reference dark theme
+# Part of the Glyph theme family
+# Neutral precision — maximum color discrimination
+
+# ─── Rainbow brackets ────────────────────────────────────────────────────────
+rainbow = ["yellow", "orange", "teal", "blue", "purple", "green"]
+
+# ═══════════════════════════════════════════════════════════════════════════════
+#  SYNTAX HIGHLIGHTING
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# ─── Types ────────────────────────────────────────────────────────────────────
+"type"                          = { fg = "yellow", modifiers = ["bold"] }
+"type.builtin"                  = { fg = "yellow" }
+"type.parameter"                = { fg = "purple", modifiers = ["italic"] }
+"type.enum"                     = { fg = "yellow" }
+"type.enum.variant"             = { fg = "purple" }
+
+# ─── Constructor ──────────────────────────────────────────────────────────────
+"constructor"                   = { fg = "yellow", modifiers = ["bold"] }
+
+# ─── Constants ────────────────────────────────────────────────────────────────
+"constant"                      = { fg = "purple" }
+"constant.builtin"              = { fg = "purple", modifiers = ["bold"] }
+"constant.builtin.boolean"      = { fg = "purple", modifiers = ["bold"] }
+"constant.character"            = { fg = "purple" }
+"constant.character.escape"     = { fg = "orange" }
+"constant.numeric"              = { fg = "purple" }
+"constant.numeric.integer"      = { fg = "purple" }
+"constant.numeric.float"        = { fg = "purple" }
+
+# ─── Strings ──────────────────────────────────────────────────────────────────
+"string"                        = { fg = "green" }
+"string.regexp"                 = { fg = "red" }
+"string.special"                = { fg = "teal" }
+"string.special.path"           = { fg = "teal" }
+"string.special.url"            = { fg = "teal", underline = { style = "line" } }
+"string.special.symbol"         = { fg = "teal" }
+
+# ─── Comments ─────────────────────────────────────────────────────────────────
+"comment"                       = { fg = "muted", modifiers = ["italic"] }
+"comment.line"                  = { fg = "muted", modifiers = ["italic"] }
+"comment.line.documentation"    = { fg = "muted_bright", modifiers = ["italic"] }
+"comment.block"                 = { fg = "muted", modifiers = ["italic"] }
+"comment.block.documentation"   = { fg = "muted_bright", modifiers = ["italic"] }
+"comment.unused"                = { fg = "muted_dim", modifiers = ["italic"] }
+
+# ─── Variables ────────────────────────────────────────────────────────────────
+"variable"                      = "text"
+"variable.builtin"              = { fg = "red", modifiers = ["italic"] }
+"variable.parameter"            = { fg = "text", modifiers = ["italic"] }
+"variable.other.member"         = { fg = "member" }
+"variable.other.member.private" = { fg = "member", modifiers = ["italic"] }
+
+# ─── Labels ───────────────────────────────────────────────────────────────────
+"label"                         = { fg = "teal" }
+
+# ─── Punctuation ──────────────────────────────────────────────────────────────
+"punctuation"                   = "subtle"
+"punctuation.delimiter"         = "subtle"
+"punctuation.bracket"           = "subtle"
+"punctuation.special"           = { fg = "red" }
+
+# ─── Keywords ─────────────────────────────────────────────────────────────────
+"keyword"                       = { fg = "indigo" }
+"keyword.control"               = { fg = "indigo" }
+"keyword.control.conditional"   = { fg = "indigo", modifiers = ["italic"] }
+"keyword.control.repeat"        = { fg = "indigo", modifiers = ["italic"] }
+"keyword.control.import"        = { fg = "indigo", modifiers = ["italic"] }
+"keyword.control.return"        = { fg = "indigo", modifiers = ["bold"] }
+"keyword.control.exception"     = { fg = "indigo", modifiers = ["bold"] }
+"keyword.operator"              = { fg = "indigo" }
+"keyword.directive"             = { fg = "purple" }
+"keyword.function"              = { fg = "indigo" }
+"keyword.storage"               = { fg = "indigo" }
+"keyword.storage.type"          = { fg = "indigo" }
+"keyword.storage.modifier"      = { fg = "indigo", modifiers = ["italic"] }
+
+# ─── Operators ────────────────────────────────────────────────────────────────
+"operator"                      = { fg = "operator" }
+
+# ─── Functions ────────────────────────────────────────────────────────────────
+"function"                      = { fg = "blue" }
+"function.builtin"              = { fg = "blue", modifiers = ["italic"] }
+"function.method"               = { fg = "teal" }
+"function.method.private"       = { fg = "teal", modifiers = ["italic"] }
+"function.macro"                = { fg = "purple", modifiers = ["bold"] }
+"function.special"              = { fg = "red" }
+
+# ─── Tags (HTML/XML) ─────────────────────────────────────────────────────────
+"tag"                           = { fg = "red" }
+"tag.builtin"                   = { fg = "red", modifiers = ["bold"] }
+
+# ─── Namespace ────────────────────────────────────────────────────────────────
+"namespace"                     = { fg = "yellow", modifiers = ["italic"] }
+
+# ─── Special ──────────────────────────────────────────────────────────────────
+"special"                       = { fg = "orange" }
+"attribute"                     = { fg = "orange" }
+
+# ─── Markup ───────────────────────────────────────────────────────────────────
+"markup.heading"                = { fg = "yellow", modifiers = ["bold"] }
+"markup.heading.marker"         = { fg = "muted" }
+"markup.heading.1"              = { fg = "yellow", modifiers = ["bold"] }
+"markup.heading.2"              = { fg = "blue", modifiers = ["bold"] }
+"markup.heading.3"              = { fg = "indigo", modifiers = ["bold"] }
+"markup.heading.4"              = { fg = "teal", modifiers = ["bold"] }
+"markup.heading.5"              = { fg = "purple", modifiers = ["bold"] }
+"markup.heading.6"              = { fg = "red" }
+"markup.list.unnumbered"        = { fg = "teal" }
+"markup.list.numbered"          = { fg = "teal" }
+"markup.list.checked"           = { fg = "green" }
+"markup.list.unchecked"         = { fg = "muted" }
+"markup.bold"                   = { fg = "text", modifiers = ["bold"] }
+"markup.italic"                 = { fg = "text", modifiers = ["italic"] }
+"markup.strikethrough"          = { fg = "muted", modifiers = ["crossed_out"] }
+"markup.link"                   = { fg = "teal" }
+"markup.link.url"               = { fg = "teal", underline = { style = "line" } }
+"markup.link.label"             = { fg = "member" }
+"markup.link.text"              = { fg = "blue" }
+"markup.quote"                  = { fg = "muted_bright", modifiers = ["italic"] }
+"markup.raw"                    = { fg = "purple" }
+"markup.raw.inline"             = { fg = "purple" }
+"markup.raw.block"              = { fg = "purple" }
+
+# ─── Markup (Interface) ──────────────────────────────────────────────────────
+"markup.normal.completion"      = { fg = "text" }
+"markup.normal.hover"           = { fg = "text" }
+"markup.heading.completion"     = { fg = "yellow", modifiers = ["bold"] }
+"markup.heading.hover"          = { fg = "yellow", modifiers = ["bold"] }
+"markup.raw.inline.completion"  = { fg = "purple" }
+"markup.raw.inline.hover"       = { fg = "purple" }
+
+# ─── Diff ─────────────────────────────────────────────────────────────────────
+"diff.plus"                     = { fg = "green" }
+"diff.plus.gutter"              = { fg = "green" }
+"diff.minus"                    = { fg = "red" }
+"diff.minus.gutter"             = { fg = "red" }
+"diff.delta"                    = { fg = "orange" }
+"diff.delta.moved"              = { fg = "indigo" }
+"diff.delta.conflict"           = { fg = "red" }
+"diff.delta.gutter"             = { fg = "orange" }
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+#  EDITOR / UI
+# ═══════════════════════════════════════════════════════════════════════════════
+
+"ui.background"                 = { fg = "fg", bg = "bg" }
+"ui.background.separator"       = { fg = "surface1" }
+"ui.text"                       = { fg = "fg" }
+"ui.text.focus"                 = { fg = "text", bg = "menu_sel" }
+"ui.text.inactive"              = { fg = "muted" }
+"ui.text.info"                  = { fg = "blue" }
+"ui.text.directory"             = { fg = "teal", modifiers = ["bold"] }
+
+"ui.cursor"                     = { fg = "bg", bg = "fg" }
+"ui.cursor.normal"              = { fg = "bg", bg = "yellow" }
+"ui.cursor.insert"              = { fg = "bg", bg = "orange" }
+"ui.cursor.select"              = { fg = "bg", bg = "indigo" }
+"ui.cursor.match"               = { fg = "text", bg = "match_bg", modifiers = ["bold"] }
+"ui.cursor.primary"             = { fg = "bg", bg = "fg" }
+"ui.cursor.primary.normal"      = { fg = "bg", bg = "yellow" }
+"ui.cursor.primary.insert"      = { fg = "bg", bg = "orange" }
+"ui.cursor.primary.select"      = { fg = "bg", bg = "indigo" }
+
+"ui.gutter"                     = { bg = "bg" }
+"ui.gutter.selected"            = { bg = "cursorline" }
+"ui.linenr"                     = { fg = "linenr" }
+"ui.linenr.selected"            = { fg = "orange", modifiers = ["bold"] }
+
+"ui.statusline"                 = { fg = "text", bg = "surface0" }
+"ui.statusline.inactive"        = { fg = "muted", bg = "mantle" }
+"ui.statusline.normal"          = { fg = "bg_dark", bg = "yellow", modifiers = ["bold"] }
+"ui.statusline.insert"          = { fg = "bg_dark", bg = "orange", modifiers = ["bold"] }
+"ui.statusline.select"          = { fg = "bg_dark", bg = "indigo", modifiers = ["bold"] }
+"ui.statusline.separator"       = { fg = "surface1" }
+
+"ui.bufferline"                 = { fg = "muted", bg = "mantle" }
+"ui.bufferline.active"          = { fg = "text", bg = "surface0", modifiers = ["bold"] }
+"ui.bufferline.background"      = { bg = "mantle" }
+
+"ui.popup"                      = { fg = "text", bg = "surface0" }
+"ui.popup.info"                 = { fg = "text", bg = "surface0" }
+"ui.menu"                       = { fg = "text", bg = "surface0" }
+"ui.menu.selected"              = { fg = "text", bg = "menu_sel" }
+"ui.menu.scroll"                = { fg = "orange", bg = "surface1" }
+"ui.help"                       = { fg = "text", bg = "surface0" }
+
+"ui.picker.header"              = { fg = "muted", bg = "surface0" }
+"ui.picker.header.column"       = { fg = "muted" }
+"ui.picker.header.column.active" = { fg = "orange", modifiers = ["bold"] }
+
+"ui.window"                     = { fg = "surface2" }
+
+"ui.virtual.ruler"              = { bg = "surface0" }
+"ui.virtual.whitespace"         = { fg = "surface1" }
+"ui.virtual.indent-guide"       = { fg = "surface1" }
+"ui.virtual.inlay-hint"         = { fg = "muted_dim", modifiers = ["italic"] }
+"ui.virtual.inlay-hint.parameter" = { fg = "muted_dim", modifiers = ["italic"] }
+"ui.virtual.inlay-hint.type"    = { fg = "muted_dim", modifiers = ["italic"] }
+"ui.virtual.wrap"               = { fg = "surface1" }
+"ui.virtual.jump-label"         = { fg = "bg_dark", bg = "orange", modifiers = ["bold"] }
+
+"ui.selection"                  = { bg = "selection" }
+"ui.selection.primary"          = { bg = "selection_bright" }
+"ui.highlight"                  = { bg = "highlight", modifiers = ["bold"] }
+"ui.highlight.frameline"        = { bg = "surface2" }
+
+"ui.cursorline.primary"         = { bg = "cursorline" }
+"ui.cursorline.secondary"       = { bg = "cursorline_dim" }
+"ui.cursorcolumn.primary"       = { bg = "cursorline" }
+"ui.cursorcolumn.secondary"     = { bg = "cursorline_dim" }
+
+"ui.debug.breakpoint"           = { fg = "red" }
+"ui.debug.active"               = { fg = "orange" }
+
+"warning"                       = { fg = "orange" }
+"error"                         = { fg = "red" }
+"info"                          = { fg = "blue" }
+"hint"                          = { fg = "teal" }
+"diagnostic"                    = { underline = { color = "orange", style = "curl" } }
+"diagnostic.hint"               = { underline = { color = "teal", style = "curl" } }
+"diagnostic.info"               = { underline = { color = "blue", style = "curl" } }
+"diagnostic.warning"            = { underline = { color = "orange", style = "curl" } }
+"diagnostic.error"              = { underline = { color = "red", style = "curl" } }
+"diagnostic.unnecessary"        = { fg = "muted_dim", modifiers = ["dim"] }
+"diagnostic.deprecated"         = { fg = "muted", modifiers = ["crossed_out"] }
+
+"tabstop"                       = { bg = "surface1" }
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+#  PALETTE
+# ═══════════════════════════════════════════════════════════════════════════════
+[palette]
+
+# ── Base surfaces ─────────────────────────────────────────────────────────────
+bg_dark          = "#111111"
+mantle           = "#141414"
+bg               = "#1a1a1a"
+surface0         = "#212121"
+surface1         = "#292929"
+surface2         = "#323232"
+
+cursorline       = "#252525"
+cursorline_dim   = "#212121"
+
+selection        = "#332E26"
+selection_bright = "#423828"
+match_bg         = "#4f4322"
+highlight        = "#213045"
+menu_sel         = "#2d2a2a"
+
+# ── Text tones ────────────────────────────────────────────────────────────────
+fg               = "#d2d4d6"
+text             = "#c6c8ca"
+subtle           = "#9ea0a2"
+subtle_bright    = "#aeb0b2"
+operator         = "#a6a8aa"
+muted            = "#8a8c8e"
+muted_bright     = "#949698"
+muted_dim        = "#6e7276"
+linenr           = "#474747"
+
+# ── Accents ───────────────────────────────────────────────────────────────────
+red              = "#e27474"
+orange           = "#e0944c"
+yellow           = "#ccc55e"
+green            = "#82c872"
+teal             = "#5AC4AE"
+blue             = "#6CA4E5"
+indigo           = "#8e88e0"
+purple           = "#d580db"
+member           = "#9e9880"

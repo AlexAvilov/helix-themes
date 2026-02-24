@@ -1,0 +1,82 @@
+{
+  "name": "lull",
+  "label": "Lull",
+  "tagline": "Warm comfort for extended night sessions",
+  "text": {
+    "fg": "#E4D8C2",
+    "text": "#DCCAA8",
+    "subtle": "#C4B08C",
+    "subtle_bright": "#D0BC98",
+    "operator": "#B8A480",
+    "muted": "#9E8C66",
+    "muted_bright": "#B09C78",
+    "muted_dim": "#8D7C60"
+  },
+  "accents": {
+    "red": "#E87878",
+    "orange": "#DB9057",
+    "yellow": "#D0C044",
+    "green": "#96C478",
+    "teal": "#58B8AA",
+    "blue": "#5EA0D8",
+    "indigo": "#A494DA",
+    "purple": "#CC88C6",
+    "member": "#9A9488"
+  },
+  "variants": {
+    "cool": {
+      "label": "Lull Frost",
+      "desc": "Subtle cool offset \u2014 still warm, crisper",
+      "bg_dark": "#1A1716",
+      "mantle": "#1C1D18",
+      "bg": "#21221C",
+      "surface0": "#2A2723",
+      "surface1": "#373430",
+      "surface2": "#413D39",
+      "cursorline": "#282824",
+      "cursorline_dim": "#252520",
+      "selection": "#393127",
+      "selection_bright": "#4D3B35",
+      "match_bg": "#393629",
+      "highlight": "#484038",
+      "menu_sel": "#36332B",
+      "linenr": "#585048"
+    },
+    "balanced": {
+      "label": "Lull",
+      "desc": "The warm default \u2014 cozy ember glow",
+      "bg_dark": "#191912",
+      "mantle": "#201D19",
+      "bg": "#25221D",
+      "surface0": "#2C2823",
+      "surface1": "#39352F",
+      "surface2": "#433E38",
+      "cursorline": "#2C2926",
+      "cursorline_dim": "#292622",
+      "selection": "#3B3226",
+      "selection_bright": "#503C34",
+      "match_bg": "#3B3828",
+      "highlight": "#484334",
+      "menu_sel": "#383529",
+      "linenr": "#585345"
+    },
+    "warm": {
+      "label": "Lull Ember",
+      "desc": "Maximum warmth \u2014 deepest night comfort",
+      "bg_dark": "#1B1911",
+      "mantle": "#221D18",
+      "bg": "#27221C",
+      "surface0": "#2E2922",
+      "surface1": "#3B362E",
+      "surface2": "#454037",
+      "cursorline": "#2E2925",
+      "cursorline_dim": "#2B2622",
+      "selection": "#3D3325",
+      "selection_bright": "#503E30",
+      "match_bg": "#3D3926",
+      "highlight": "#4C4435",
+      "menu_sel": "#3A3628",
+      "linenr": "#5C5446"
+    }
+  }
+}
