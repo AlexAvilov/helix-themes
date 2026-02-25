@@ -1,0 +1,73 @@
+# Lull Frost — Subtle cool offset — still warm, crisper
+# WezTerm color scheme — part of the Lull theme family
+#
+# Install: copy to ~/.config/wezterm/colors/Lull-Frost.toml
+# Use:     config.color_scheme = 'Lull Frost'
+
+[colors]
+foreground    = "#E4D8C2"
+background    = "#21221C"
+
+cursor_bg     = "#DB9057"
+cursor_fg     = "#21221C"
+cursor_border = "#DB9057"
+
+selection_fg  = "#DCCAA8"
+selection_bg  = "#4D3B35"
+
+scrollbar_thumb = "#373430"
+split         = "#413D39"
+
+compose_cursor = "#DB9057"
+
+ansi = [
+  "#2A2723",  # black
+  "#E87878",      # red
+  "#96C478",      # green
+  "#D0C044",      # yellow
+  "#5EA0D8",     # blue
+  "#CC88C6",     # magenta
+  "#58B8AA",      # cyan
+  "#E4D8C2",        # white
+]
+
+brights = [
+  "#413D39",  # bright black
+  "#DB9057",     # bright red
+  "#b7d7a3",          # bright green
+  "#dcd075",     # bright yellow
+  "#A494DA",       # bright blue
+  "#deb3db",  # bright magenta
+  "#83cac0",          # bright cyan
+  "#DCCAA8",      # bright white
+]
+
+[colors.tab_bar]
+background = "#1A1716"
+
+[colors.tab_bar.active_tab]
+bg_color = "#2A2723"
+fg_color = "#DCCAA8"
+intensity = "Bold"
+
+[colors.tab_bar.inactive_tab]
+bg_color = "#1C1D18"
+fg_color = "#9E8C66"
+
+[colors.tab_bar.inactive_tab_hover]
+bg_color = "#2A2723"
+fg_color = "#E4D8C2"
+italic = true
+
+[colors.tab_bar.new_tab]
+bg_color = "#1C1D18"
+fg_color = "#9E8C66"
+
+[colors.tab_bar.new_tab_hover]
+bg_color = "#2A2723"
+fg_color = "#DB9057"
+
+[metadata]
+name = "Lull Frost"
+author = "Alex"
+origin_url = ""

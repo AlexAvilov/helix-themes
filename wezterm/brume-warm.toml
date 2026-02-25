@@ -1,0 +1,73 @@
+# Brume Haze — Slightly warmer — afternoon light through fog
+# WezTerm color scheme — part of the Brume theme family
+#
+# Install: copy to ~/.config/wezterm/colors/Brume-Haze.toml
+# Use:     config.color_scheme = 'Brume Haze'
+
+[colors]
+foreground    = "#D4D8E0"
+background    = "#212328"
+
+cursor_bg     = "#DA8558"
+cursor_fg     = "#212328"
+cursor_border = "#DA8558"
+
+selection_fg  = "#CDD2DA"
+selection_bg  = "#32394C"
+
+scrollbar_thumb = "#2E3137"
+split         = "#353940"
+
+compose_cursor = "#DA8558"
+
+ansi = [
+  "#272A2F",  # black
+  "#E5757E",      # red
+  "#8BBF72",      # green
+  "#C8B468",      # yellow
+  "#6AADE0",     # blue
+  "#D590C8",     # magenta
+  "#5DC0AA",      # cyan
+  "#D4D8E0",        # white
+]
+
+brights = [
+  "#353940",  # bright black
+  "#DA8558",     # bright red
+  "#aed29c",          # bright green
+  "#d8ca95",     # bright yellow
+  "#9090E8",       # bright blue
+  "#e6bcde",  # bright magenta
+  "#89d1c1",          # bright cyan
+  "#CDD2DA",      # bright white
+]
+
+[colors.tab_bar]
+background = "#1A1B20"
+
+[colors.tab_bar.active_tab]
+bg_color = "#272A2F"
+fg_color = "#CDD2DA"
+intensity = "Bold"
+
+[colors.tab_bar.inactive_tab]
+bg_color = "#1D2022"
+fg_color = "#8A94A6"
+
+[colors.tab_bar.inactive_tab_hover]
+bg_color = "#272A2F"
+fg_color = "#D4D8E0"
+italic = true
+
+[colors.tab_bar.new_tab]
+bg_color = "#1D2022"
+fg_color = "#8A94A6"
+
+[colors.tab_bar.new_tab_hover]
+bg_color = "#272A2F"
+fg_color = "#DA8558"
+
+[metadata]
+name = "Brume Haze"
+author = "Alex"
+origin_url = ""

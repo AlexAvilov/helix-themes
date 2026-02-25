@@ -69,6 +69,14 @@ def blue_ratio(hex_color):
     total = r + g + b
     return b / total if total > 0 else 0.333
 
+def brighten(hex_color, amount=0.12):
+    """Brighten a hex color by increasing HSL lightness"""
+    r, g, b = hex_to_rgb(hex_color)
+    h, l, s = colorsys.rgb_to_hls(r, g, b)
+    l = min(1.0, l + amount)
+    r2, g2, b2 = colorsys.hls_to_rgb(h, l, s)
+    return rgb_to_hex(r2, g2, b2)
+
 
 # ═══════════════════════════════════════════════════════════════════════════════
 #  PALETTE LOADING
@@ -432,6 +440,95 @@ member           = "{a['member']}"
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
+#  WEZTERM COLOR SCHEME GENERATION
+# ═══════════════════════════════════════════════════════════════════════════════
+
+def wezterm_theme(palette, variant_key):
+    """Generate a WezTerm color scheme TOML from palette + variant."""
+    t = palette["text"]
+    a = palette["accents"]
+    v = palette["variants"][variant_key]
+    label = v["label"]
+    desc = v.get("desc", "")
+
+    return f'''\
+# {label} — {desc}
+# WezTerm color scheme — part of the {palette["label"]} theme family
+#
+# Install: copy to ~/.config/wezterm/colors/{label.replace(" ", "-")}.toml
+# Use:     config.color_scheme = '{label}'
+
+[colors]
+foreground    = "{t['fg']}"
+background    = "{v['bg']}"
+
+cursor_bg     = "{a['orange']}"
+cursor_fg     = "{v['bg']}"
+cursor_border = "{a['orange']}"
+
+selection_fg  = "{t['text']}"
+selection_bg  = "{v['selection_bright']}"
+
+scrollbar_thumb = "{v['surface1']}"
+split         = "{v['surface2']}"
+
+compose_cursor = "{a['orange']}"
+
+ansi = [
+  "{v['surface0']}",  # black
+  "{a['red']}",      # red
+  "{a['green']}",      # green
+  "{a['yellow']}",      # yellow
+  "{a['blue']}",     # blue
+  "{a['purple']}",     # magenta
+  "{a['teal']}",      # cyan
+  "{t['fg']}",        # white
+]
+
+brights = [
+  "{v['surface2']}",  # bright black
+  "{a['orange']}",     # bright red
+  "{brighten(a['green'])}",          # bright green
+  "{brighten(a['yellow'])}",     # bright yellow
+  "{a['indigo']}",       # bright blue
+  "{brighten(a['purple'])}",  # bright magenta
+  "{brighten(a['teal'])}",          # bright cyan
+  "{t['text']}",      # bright white
+]
+
+[colors.tab_bar]
+background = "{v['bg_dark']}"
+
+[colors.tab_bar.active_tab]
+bg_color = "{v['surface0']}"
+fg_color = "{t['text']}"
+intensity = "Bold"
+
+[colors.tab_bar.inactive_tab]
+bg_color = "{v['mantle']}"
+fg_color = "{t['muted']}"
+
+[colors.tab_bar.inactive_tab_hover]
+bg_color = "{v['surface0']}"
+fg_color = "{t['fg']}"
+italic = true
+
+[colors.tab_bar.new_tab]
+bg_color = "{v['mantle']}"
+fg_color = "{t['muted']}"
+
+[colors.tab_bar.new_tab_hover]
+bg_color = "{v['surface0']}"
+fg_color = "{a['orange']}"
+
+[metadata]
+name = "{label}"
+author = "Alex"
+origin_url = ""
+'''
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
 #  SVG PREVIEW GENERATION
 # ═══════════════════════════════════════════════════════════════════════════════
 
@@ -646,8 +743,10 @@ if __name__ == "__main__":
 
     helix_dir = os.path.join(SCRIPT_DIR, "helix")
     preview_dir = os.path.join(SCRIPT_DIR, "previews")
+    wezterm_dir = os.path.join(SCRIPT_DIR, "wezterm")
     os.makedirs(helix_dir, exist_ok=True)
     os.makedirs(preview_dir, exist_ok=True)
+    os.makedirs(wezterm_dir, exist_ok=True)
 
     for palette in palettes:
         name = palette["name"]
@@ -668,7 +767,12 @@ if __name__ == "__main__":
             with open(svg_path, "w") as f:
                 f.write(preview_svg(palette, vkey))
 
-            print(f"  ✓ {palette['variants'][vkey]['label']}: helix + preview")
+            # WezTerm color scheme
+            wez_path = os.path.join(wezterm_dir, f"{fname}.toml")
+            with open(wez_path, "w") as f:
+                f.write(wezterm_theme(palette, vkey))
+
+            print(f"  ✓ {palette['variants'][vkey]['label']}: helix + preview + wezterm")
 
     # Validation report
     report = generate_report(palettes)

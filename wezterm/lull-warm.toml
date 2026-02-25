@@ -1,0 +1,73 @@
+# Lull Ember — Maximum warmth — deepest night comfort
+# WezTerm color scheme — part of the Lull theme family
+#
+# Install: copy to ~/.config/wezterm/colors/Lull-Ember.toml
+# Use:     config.color_scheme = 'Lull Ember'
+
+[colors]
+foreground    = "#E4D8C2"
+background    = "#27221C"
+
+cursor_bg     = "#DB9057"
+cursor_fg     = "#27221C"
+cursor_border = "#DB9057"
+
+selection_fg  = "#DCCAA8"
+selection_bg  = "#503E30"
+
+scrollbar_thumb = "#3B362E"
+split         = "#454037"
+
+compose_cursor = "#DB9057"
+
+ansi = [
+  "#2E2922",  # black
+  "#E87878",      # red
+  "#96C478",      # green
+  "#D0C044",      # yellow
+  "#5EA0D8",     # blue
+  "#CC88C6",     # magenta
+  "#58B8AA",      # cyan
+  "#E4D8C2",        # white
+]
+
+brights = [
+  "#454037",  # bright black
+  "#DB9057",     # bright red
+  "#b7d7a3",          # bright green
+  "#dcd075",     # bright yellow
+  "#A494DA",       # bright blue
+  "#deb3db",  # bright magenta
+  "#83cac0",          # bright cyan
+  "#DCCAA8",      # bright white
+]
+
+[colors.tab_bar]
+background = "#1B1911"
+
+[colors.tab_bar.active_tab]
+bg_color = "#2E2922"
+fg_color = "#DCCAA8"
+intensity = "Bold"
+
+[colors.tab_bar.inactive_tab]
+bg_color = "#221D18"
+fg_color = "#9E8C66"
+
+[colors.tab_bar.inactive_tab_hover]
+bg_color = "#2E2922"
+fg_color = "#E4D8C2"
+italic = true
+
+[colors.tab_bar.new_tab]
+bg_color = "#221D18"
+fg_color = "#9E8C66"
+
+[colors.tab_bar.new_tab_hover]
+bg_color = "#2E2922"
+fg_color = "#DB9057"
+
+[metadata]
+name = "Lull Ember"
+author = "Alex"
+origin_url = ""

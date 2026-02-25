@@ -1,0 +1,73 @@
+# Glyph Steel — Subtle cool undertone — crisp, modern
+# WezTerm color scheme — part of the Glyph theme family
+#
+# Install: copy to ~/.config/wezterm/colors/Glyph-Steel.toml
+# Use:     config.color_scheme = 'Glyph Steel'
+
+[colors]
+foreground    = "#d2d4d6"
+background    = "#17191c"
+
+cursor_bg     = "#e0944c"
+cursor_fg     = "#17191c"
+cursor_border = "#e0944c"
+
+selection_fg  = "#c6c8ca"
+selection_bg  = "#282e48"
+
+scrollbar_thumb = "#25282d"
+split         = "#2d3137"
+
+compose_cursor = "#e0944c"
+
+ansi = [
+  "#1e2124",  # black
+  "#e27474",      # red
+  "#82c872",      # green
+  "#ccc55e",      # yellow
+  "#6CA4E5",     # blue
+  "#d580db",     # magenta
+  "#5AC4AE",      # cyan
+  "#d2d4d6",        # white
+]
+
+brights = [
+  "#2d3137",  # bright black
+  "#e0944c",     # bright red
+  "#a9d99e",          # bright green
+  "#dbd68c",     # bright yellow
+  "#8e88e0",       # bright blue
+  "#e5b0e9",  # bright magenta
+  "#87d4c4",          # bright cyan
+  "#c6c8ca",      # bright white
+]
+
+[colors.tab_bar]
+background = "#0f1012"
+
+[colors.tab_bar.active_tab]
+bg_color = "#1e2124"
+fg_color = "#c6c8ca"
+intensity = "Bold"
+
+[colors.tab_bar.inactive_tab]
+bg_color = "#121416"
+fg_color = "#8a8c8e"
+
+[colors.tab_bar.inactive_tab_hover]
+bg_color = "#1e2124"
+fg_color = "#d2d4d6"
+italic = true
+
+[colors.tab_bar.new_tab]
+bg_color = "#121416"
+fg_color = "#8a8c8e"
+
+[colors.tab_bar.new_tab_hover]
+bg_color = "#1e2124"
+fg_color = "#e0944c"
+
+[metadata]
+name = "Glyph Steel"
+author = "Alex"
+origin_url = ""

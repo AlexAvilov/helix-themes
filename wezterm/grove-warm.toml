@@ -1,0 +1,73 @@
+# Grove Loam — Deep warmth — twilight forest floor
+# WezTerm color scheme — part of the Grove theme family
+#
+# Install: copy to ~/.config/wezterm/colors/Grove-Loam.toml
+# Use:     config.color_scheme = 'Grove Loam'
+
+[colors]
+foreground    = "#d0cec4"
+background    = "#201f1a"
+
+cursor_bg     = "#d8884e"
+cursor_fg     = "#201f1a"
+cursor_border = "#d8884e"
+
+selection_fg  = "#c4c2b8"
+selection_bg  = "#4e3e2a"
+
+scrollbar_thumb = "#34332e"
+split         = "#403f3a"
+
+compose_cursor = "#d8884e"
+
+ansi = [
+  "#282722",  # black
+  "#de8098",      # red
+  "#8aae68",      # green
+  "#BEAF50",      # yellow
+  "#6cb6d8",     # blue
+  "#b880c0",     # magenta
+  "#56b8a8",      # cyan
+  "#d0cec4",        # white
+]
+
+brights = [
+  "#403f3a",  # bright black
+  "#d8884e",     # bright red
+  "#a9c390",          # bright green
+  "#cfc37d",     # bright yellow
+  "#8898d0",       # bright blue
+  "#cfa9d4",  # bright magenta
+  "#81cabe",          # bright cyan
+  "#c4c2b8",      # bright white
+]
+
+[colors.tab_bar]
+background = "#181712"
+
+[colors.tab_bar.active_tab]
+bg_color = "#282722"
+fg_color = "#c4c2b8"
+intensity = "Bold"
+
+[colors.tab_bar.inactive_tab]
+bg_color = "#1c1b16"
+fg_color = "#908e84"
+
+[colors.tab_bar.inactive_tab_hover]
+bg_color = "#282722"
+fg_color = "#d0cec4"
+italic = true
+
+[colors.tab_bar.new_tab]
+bg_color = "#1c1b16"
+fg_color = "#908e84"
+
+[colors.tab_bar.new_tab_hover]
+bg_color = "#282722"
+fg_color = "#d8884e"
+
+[metadata]
+name = "Grove Loam"
+author = "Alex"
+origin_url = ""

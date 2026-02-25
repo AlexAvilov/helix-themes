@@ -1,0 +1,73 @@
+# Glyph Sand — Subtle warm undertone — softer neutral
+# WezTerm color scheme — part of the Glyph theme family
+#
+# Install: copy to ~/.config/wezterm/colors/Glyph-Sand.toml
+# Use:     config.color_scheme = 'Glyph Sand'
+
+[colors]
+foreground    = "#d2d4d6"
+background    = "#1c1a17"
+
+cursor_bg     = "#e0944c"
+cursor_fg     = "#1c1a17"
+cursor_border = "#e0944c"
+
+selection_fg  = "#c6c8ca"
+selection_bg  = "#484328"
+
+scrollbar_thumb = "#2c2926"
+split         = "#36322e"
+
+compose_cursor = "#e0944c"
+
+ansi = [
+  "#24221e",  # black
+  "#e27474",      # red
+  "#82c872",      # green
+  "#ccc55e",      # yellow
+  "#6CA4E5",     # blue
+  "#d580db",     # magenta
+  "#5AC4AE",      # cyan
+  "#d2d4d6",        # white
+]
+
+brights = [
+  "#36322e",  # bright black
+  "#e0944c",     # bright red
+  "#a9d99e",          # bright green
+  "#dbd68c",     # bright yellow
+  "#8e88e0",       # bright blue
+  "#e5b0e9",  # bright magenta
+  "#87d4c4",          # bright cyan
+  "#c6c8ca",      # bright white
+]
+
+[colors.tab_bar]
+background = "#12110f"
+
+[colors.tab_bar.active_tab]
+bg_color = "#24221e"
+fg_color = "#c6c8ca"
+intensity = "Bold"
+
+[colors.tab_bar.inactive_tab]
+bg_color = "#161513"
+fg_color = "#8a8c8e"
+
+[colors.tab_bar.inactive_tab_hover]
+bg_color = "#24221e"
+fg_color = "#d2d4d6"
+italic = true
+
+[colors.tab_bar.new_tab]
+bg_color = "#161513"
+fg_color = "#8a8c8e"
+
+[colors.tab_bar.new_tab_hover]
+bg_color = "#24221e"
+fg_color = "#e0944c"
+
+[metadata]
+name = "Glyph Sand"
+author = "Alex"
+origin_url = ""

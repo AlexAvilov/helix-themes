@@ -1,0 +1,73 @@
+# Brume — Cool atmospheric default — morning clarity
+# WezTerm color scheme — part of the Brume theme family
+#
+# Install: copy to ~/.config/wezterm/colors/Brume.toml
+# Use:     config.color_scheme = 'Brume'
+
+[colors]
+foreground    = "#D4D8E0"
+background    = "#1E2228"
+
+cursor_bg     = "#DA8558"
+cursor_fg     = "#1E2228"
+cursor_border = "#DA8558"
+
+selection_fg  = "#CDD2DA"
+selection_bg  = "#303B53"
+
+scrollbar_thumb = "#2B3038"
+split         = "#323840"
+
+compose_cursor = "#DA8558"
+
+ansi = [
+  "#242930",  # black
+  "#E5757E",      # red
+  "#8BBF72",      # green
+  "#C8B468",      # yellow
+  "#6AADE0",     # blue
+  "#D590C8",     # magenta
+  "#5DC0AA",      # cyan
+  "#D4D8E0",        # white
+]
+
+brights = [
+  "#323840",  # bright black
+  "#DA8558",     # bright red
+  "#aed29c",          # bright green
+  "#d8ca95",     # bright yellow
+  "#9090E8",       # bright blue
+  "#e6bcde",  # bright magenta
+  "#89d1c1",          # bright cyan
+  "#CDD2DA",      # bright white
+]
+
+[colors.tab_bar]
+background = "#171A1F"
+
+[colors.tab_bar.active_tab]
+bg_color = "#242930"
+fg_color = "#CDD2DA"
+intensity = "Bold"
+
+[colors.tab_bar.inactive_tab]
+bg_color = "#1B1E23"
+fg_color = "#8A94A6"
+
+[colors.tab_bar.inactive_tab_hover]
+bg_color = "#242930"
+fg_color = "#D4D8E0"
+italic = true
+
+[colors.tab_bar.new_tab]
+bg_color = "#1B1E23"
+fg_color = "#8A94A6"
+
+[colors.tab_bar.new_tab_hover]
+bg_color = "#242930"
+fg_color = "#DA8558"
+
+[metadata]
+name = "Brume"
+author = "Alex"
+origin_url = ""

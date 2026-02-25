@@ -1,0 +1,73 @@
+# Lull — The warm default — cozy ember glow
+# WezTerm color scheme — part of the Lull theme family
+#
+# Install: copy to ~/.config/wezterm/colors/Lull.toml
+# Use:     config.color_scheme = 'Lull'
+
+[colors]
+foreground    = "#E4D8C2"
+background    = "#25221D"
+
+cursor_bg     = "#DB9057"
+cursor_fg     = "#25221D"
+cursor_border = "#DB9057"
+
+selection_fg  = "#DCCAA8"
+selection_bg  = "#503C34"
+
+scrollbar_thumb = "#39352F"
+split         = "#433E38"
+
+compose_cursor = "#DB9057"
+
+ansi = [
+  "#2C2823",  # black
+  "#E87878",      # red
+  "#96C478",      # green
+  "#D0C044",      # yellow
+  "#5EA0D8",     # blue
+  "#CC88C6",     # magenta
+  "#58B8AA",      # cyan
+  "#E4D8C2",        # white
+]
+
+brights = [
+  "#433E38",  # bright black
+  "#DB9057",     # bright red
+  "#b7d7a3",          # bright green
+  "#dcd075",     # bright yellow
+  "#A494DA",       # bright blue
+  "#deb3db",  # bright magenta
+  "#83cac0",          # bright cyan
+  "#DCCAA8",      # bright white
+]
+
+[colors.tab_bar]
+background = "#191912"
+
+[colors.tab_bar.active_tab]
+bg_color = "#2C2823"
+fg_color = "#DCCAA8"
+intensity = "Bold"
+
+[colors.tab_bar.inactive_tab]
+bg_color = "#201D19"
+fg_color = "#9E8C66"
+
+[colors.tab_bar.inactive_tab_hover]
+bg_color = "#2C2823"
+fg_color = "#E4D8C2"
+italic = true
+
+[colors.tab_bar.new_tab]
+bg_color = "#201D19"
+fg_color = "#9E8C66"
+
+[colors.tab_bar.new_tab_hover]
+bg_color = "#2C2823"
+fg_color = "#DB9057"
+
+[metadata]
+name = "Lull"
+author = "Alex"
+origin_url = ""

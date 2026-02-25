@@ -1,0 +1,73 @@
+# Grove — Natural olive — forest floor warmth
+# WezTerm color scheme — part of the Grove theme family
+#
+# Install: copy to ~/.config/wezterm/colors/Grove.toml
+# Use:     config.color_scheme = 'Grove'
+
+[colors]
+foreground    = "#d0cec4"
+background    = "#1e1f1b"
+
+cursor_bg     = "#d8884e"
+cursor_fg     = "#1e1f1b"
+cursor_border = "#d8884e"
+
+selection_fg  = "#c4c2b8"
+selection_bg  = "#4c3e2a"
+
+scrollbar_thumb = "#32332f"
+split         = "#3e3f3b"
+
+compose_cursor = "#d8884e"
+
+ansi = [
+  "#262723",  # black
+  "#de8098",      # red
+  "#8aae68",      # green
+  "#BEAF50",      # yellow
+  "#6cb6d8",     # blue
+  "#b880c0",     # magenta
+  "#56b8a8",      # cyan
+  "#d0cec4",        # white
+]
+
+brights = [
+  "#3e3f3b",  # bright black
+  "#d8884e",     # bright red
+  "#a9c390",          # bright green
+  "#cfc37d",     # bright yellow
+  "#8898d0",       # bright blue
+  "#cfa9d4",  # bright magenta
+  "#81cabe",          # bright cyan
+  "#c4c2b8",      # bright white
+]
+
+[colors.tab_bar]
+background = "#161713"
+
+[colors.tab_bar.active_tab]
+bg_color = "#262723"
+fg_color = "#c4c2b8"
+intensity = "Bold"
+
+[colors.tab_bar.inactive_tab]
+bg_color = "#1a1b17"
+fg_color = "#908e84"
+
+[colors.tab_bar.inactive_tab_hover]
+bg_color = "#262723"
+fg_color = "#d0cec4"
+italic = true
+
+[colors.tab_bar.new_tab]
+bg_color = "#1a1b17"
+fg_color = "#908e84"
+
+[colors.tab_bar.new_tab_hover]
+bg_color = "#262723"
+fg_color = "#d8884e"
+
+[metadata]
+name = "Grove"
+author = "Alex"
+origin_url = ""
