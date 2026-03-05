@@ -1,0 +1,77 @@
+{
+  "name": "alex-dark-themes",
+  "displayName": "Glyph / Brume / Lull / Grove Dark Themes",
+  "description": "Four dark theme families with cool, balanced, and warm variants. WCAG AA contrast, semantic consistency.",
+  "version": "0.0.1",
+  "publisher": "alex",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Brume Deep",
+        "uiTheme": "vs-dark",
+        "path": "./themes/brume-cool.json"
+      },
+      {
+        "label": "Brume",
+        "uiTheme": "vs-dark",
+        "path": "./themes/brume.json"
+      },
+      {
+        "label": "Brume Haze",
+        "uiTheme": "vs-dark",
+        "path": "./themes/brume-warm.json"
+      },
+      {
+        "label": "Glyph Steel",
+        "uiTheme": "vs-dark",
+        "path": "./themes/glyph-cool.json"
+      },
+      {
+        "label": "Glyph",
+        "uiTheme": "vs-dark",
+        "path": "./themes/glyph.json"
+      },
+      {
+        "label": "Glyph Sand",
+        "uiTheme": "vs-dark",
+        "path": "./themes/glyph-warm.json"
+      },
+      {
+        "label": "Grove Stone",
+        "uiTheme": "vs-dark",
+        "path": "./themes/grove-cool.json"
+      },
+      {
+        "label": "Grove",
+        "uiTheme": "vs-dark",
+        "path": "./themes/grove.json"
+      },
+      {
+        "label": "Grove Loam",
+        "uiTheme": "vs-dark",
+        "path": "./themes/grove-warm.json"
+      },
+      {
+        "label": "Lull Frost",
+        "uiTheme": "vs-dark",
+        "path": "./themes/lull-cool.json"
+      },
+      {
+        "label": "Lull",
+        "uiTheme": "vs-dark",
+        "path": "./themes/lull.json"
+      },
+      {
+        "label": "Lull Ember",
+        "uiTheme": "vs-dark",
+        "path": "./themes/lull-warm.json"
+      }
+    ]
+  }
+}

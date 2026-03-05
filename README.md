@@ -1,6 +1,6 @@
-# Helix Dark Themes
+# Dark Themes
 
-Four dark color themes for [Helix](https://helix-editor.com/) and [WezTerm](https://wezterm.org/), each with three background temperature variants (cool / balanced / warm). Every accent passes WCAG AA 4.5:1 contrast on both `bg` and `surface0`, and hue pairs maintain minimum 25 degree separation. All 412 automated checks pass.
+Four dark color themes for [Helix](https://helix-editor.com/), [VS Code](https://code.visualstudio.com/), and [WezTerm](https://wezterm.org/), each with three background temperature variants (cool / balanced / warm). Every accent passes WCAG AA 4.5:1 contrast on both `bg` and `surface0`, and hue pairs maintain minimum 25 degree separation. All 412 automated checks pass.
 
 ## Themes
 
@@ -61,6 +61,22 @@ Forest floor warmth — olive undertone, quiet intensity. Warm-cream text on oli
 
 ## Install
 
+### VS Code
+
+Open the `vscode/` directory as an extension:
+
+```sh
+# Development / preview
+code --extensionDevelopmentPath=./vscode
+
+# Or symlink into your extensions directory
+ln -s "$(pwd)/vscode" ~/.vscode/extensions/helix-dark-themes
+```
+
+Then open the command palette and select **Preferences: Color Theme**.
+
+Available themes: `Brume`, `Brume Deep`, `Brume Haze`, `Glyph`, `Glyph Steel`, `Glyph Sand`, `Grove`, `Grove Stone`, `Grove Loam`, `Lull`, `Lull Frost`, `Lull Ember`
+
 ### Helix
 
 Copy theme files to the Helix runtime themes directory:
@@ -101,6 +117,24 @@ config.color_scheme = "Grove"
 
 Available scheme names match the Helix theme names (title-cased in WezTerm): `Brume`, `Brume Deep`, `Brume Haze`, `Glyph`, `Glyph Steel`, `Glyph Sand`, `Grove`, `Grove Stone`, `Grove Loam`, `Lull`, `Lull Frost`, `Lull Ember`
 
+## Project Structure
+
+```
+palettes/               JSON palette definitions (source of truth)
+  brume.json
+  glyph.json
+  grove.json
+  lull.json
+generate.py             Generates all output from palettes
+helix/                  Helix editor themes (.toml)
+wezterm/                WezTerm color schemes (.toml)
+vscode/                 VS Code extension
+  package.json            Extension manifest
+  themes/                 Color themes (.json)
+previews/               SVG preview images
+report.txt              Contrast & accessibility validation report
+```
+
 ## Regenerate
 
 All themes are generated from JSON palette definitions in `palettes/`:
@@ -109,7 +143,7 @@ All themes are generated from JSON palette definitions in `palettes/`:
 python3 generate.py
 ```
 
-This produces the Helix TOML files, WezTerm color schemes, SVG previews, and a validation report.
+This produces Helix themes, WezTerm color schemes, VS Code color themes (with extension manifest), SVG previews, and a validation report. No dependencies beyond Python 3.
 
 ## Which one?
 

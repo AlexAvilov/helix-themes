@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """
-Generate Helix themes from palette JSON files.
+Generate editor themes from palette JSON files.
 
 Reads palettes/*.json, produces:
-  - helix/<name>-<variant>.toml   (9 Helix theme files)
-  - previews/<name>-<variant>.svg (9 SVG preview images)
-  - report.txt                    (contrast & accessibility report)
+  - helix/<name>-<variant>.toml          (12 Helix theme files)
+  - wezterm/<name>-<variant>.toml        (12 WezTerm color schemes)
+  - vscode/themes/<name>-<variant>.json  (12 VS Code color themes)
+  - vscode/package.json                  (VS Code extension manifest)
+  - previews/<name>-<variant>.svg        (12 SVG preview images)
+  - report.txt                           (contrast & accessibility report)
 """
 
 import os, json, math, colorsys, sys
@@ -529,6 +532,546 @@ origin_url = ""
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
+#  VS CODE COLOR THEME GENERATION
+# ═══════════════════════════════════════════════════════════════════════════════
+
+def vscode_theme(palette, variant_key):
+    """Generate a VS Code color theme JSON from palette + variant."""
+    t = palette["text"]
+    a = palette["accents"]
+    v = palette["variants"][variant_key]
+    label = v["label"]
+    desc = v.get("desc", "")
+
+    theme = {
+        "$schema": "vscode://schemas/color-theme",
+        "name": label,
+        "type": "dark",
+        "semanticHighlighting": True,
+
+        # ─── Workbench / UI colors ───────────────────────────────────────
+        "colors": {
+            # Editor core
+            "editor.background":                       v["bg"],
+            "editor.foreground":                       t["fg"],
+            "editor.lineHighlightBackground":          v["cursorline"],
+            "editor.selectionBackground":              v["selection_bright"],
+            "editor.inactiveSelectionBackground":      v["selection"],
+            "editor.findMatchBackground":              v["match_bg"],
+            "editor.findMatchHighlightBackground":     v["highlight"],
+            "editor.wordHighlightBackground":          v["highlight"],
+            "editor.wordHighlightStrongBackground":    v["highlight"],
+            "editorCursor.foreground":                 a["orange"],
+            "editorLineNumber.foreground":             v["linenr"],
+            "editorLineNumber.activeForeground":       a["orange"],
+            "editorIndentGuide.background":            v["surface1"],
+            "editorIndentGuide.activeBackground":      v["surface2"],
+            "editorRuler.foreground":                  v["surface1"],
+            "editorWhitespace.foreground":             v["surface1"],
+            "editorBracketMatch.background":           v["match_bg"],
+            "editorBracketMatch.border":               a["yellow"],
+
+            # Editor widgets (find bar, suggest, hover)
+            "editorWidget.background":                 v["surface0"],
+            "editorWidget.border":                     v["surface2"],
+            "editorSuggestWidget.background":          v["surface0"],
+            "editorSuggestWidget.border":              v["surface2"],
+            "editorSuggestWidget.selectedBackground":  v["menu_sel"],
+            "editorSuggestWidget.highlightForeground": a["orange"],
+            "editorHoverWidget.background":            v["surface0"],
+            "editorHoverWidget.border":                v["surface2"],
+
+            # Gutter (diff decorations)
+            "editorGutter.addedBackground":            a["green"],
+            "editorGutter.modifiedBackground":         a["orange"],
+            "editorGutter.deletedBackground":          a["red"],
+
+            # Diagnostics
+            "editorError.foreground":                  a["red"],
+            "editorWarning.foreground":                a["orange"],
+            "editorInfo.foreground":                   a["blue"],
+            "editorHint.foreground":                   a["teal"],
+
+            # Inlay hints
+            "editorInlayHint.foreground":              t["muted_dim"],
+            "editorInlayHint.background":              v["bg"] + "00",
+
+            # Overview ruler (scrollbar decorations)
+            "editorOverviewRuler.errorForeground":     a["red"],
+            "editorOverviewRuler.warningForeground":   a["orange"],
+            "editorOverviewRuler.infoForeground":      a["blue"],
+
+            # Sidebar
+            "sideBar.background":                      v["mantle"],
+            "sideBar.foreground":                      t["text"],
+            "sideBar.border":                          v["surface0"],
+            "sideBarTitle.foreground":                 t["text"],
+            "sideBarSectionHeader.background":         v["surface0"],
+            "sideBarSectionHeader.foreground":         t["text"],
+
+            # Activity bar (leftmost icon strip)
+            "activityBar.background":                  v["bg_dark"],
+            "activityBar.foreground":                  t["text"],
+            "activityBar.inactiveForeground":          t["muted"],
+            "activityBar.border":                      v["surface0"],
+            "activityBarBadge.background":             a["orange"],
+            "activityBarBadge.foreground":             v["bg_dark"],
+
+            # Status bar
+            "statusBar.background":                    v["surface0"],
+            "statusBar.foreground":                    t["text"],
+            "statusBar.border":                        v["surface0"],
+            "statusBar.debuggingBackground":           a["orange"],
+            "statusBar.debuggingForeground":           v["bg_dark"],
+            "statusBar.noFolderBackground":            v["surface0"],
+
+            # Title bar
+            "titleBar.activeBackground":               v["bg_dark"],
+            "titleBar.activeForeground":               t["text"],
+            "titleBar.inactiveBackground":             v["bg_dark"],
+            "titleBar.inactiveForeground":             t["muted"],
+            "titleBar.border":                         v["surface0"],
+
+            # Tabs
+            "tab.activeBackground":                    v["bg"],
+            "tab.activeForeground":                    t["text"],
+            "tab.inactiveBackground":                  v["mantle"],
+            "tab.inactiveForeground":                  t["muted"],
+            "tab.border":                              v["surface0"],
+            "tab.activeBorder":                        v["bg"],
+            "tab.activeBorderTop":                     a["orange"],
+            "editorGroupHeader.tabsBackground":        v["mantle"],
+
+            # Panel (terminal, output)
+            "panel.background":                        v["mantle"],
+            "panel.border":                            v["surface0"],
+            "panelTitle.activeForeground":             t["text"],
+            "panelTitle.activeBorder":                 a["orange"],
+            "panelTitle.inactiveForeground":           t["muted"],
+
+            # Lists (sidebar explorer, command palette results)
+            "list.activeSelectionBackground":          v["menu_sel"],
+            "list.activeSelectionForeground":          t["text"],
+            "list.hoverBackground":                    v["cursorline"],
+            "list.hoverForeground":                    t["text"],
+            "list.inactiveSelectionBackground":        v["surface0"],
+            "list.highlightForeground":                a["orange"],
+            "list.focusBackground":                    v["menu_sel"],
+
+            # Input controls
+            "input.background":                        v["surface0"],
+            "input.foreground":                        t["text"],
+            "input.border":                            v["surface1"],
+            "input.placeholderForeground":             t["muted"],
+            "inputOption.activeBorder":                a["orange"],
+            "dropdown.background":                     v["surface0"],
+            "dropdown.border":                         v["surface1"],
+            "dropdown.foreground":                     t["text"],
+
+            # Buttons
+            "button.background":                       a["indigo"],
+            "button.foreground":                       v["bg_dark"],
+            "button.hoverBackground":                  brighten(a["indigo"], 0.08),
+
+            # Scrollbar
+            "scrollbar.shadow":                        v["bg_dark"],
+            "scrollbarSlider.background":              v["surface1"] + "80",
+            "scrollbarSlider.hoverBackground":         v["surface2"] + "aa",
+            "scrollbarSlider.activeBackground":        v["surface2"],
+
+            # Minimap
+            "minimap.selectionHighlight":              v["selection_bright"],
+            "minimap.findMatchHighlight":              v["match_bg"],
+
+            # Peek view
+            "peekView.border":                         a["blue"],
+            "peekViewEditor.background":               v["mantle"],
+            "peekViewResult.background":               v["surface0"],
+            "peekViewTitle.background":                v["surface0"],
+            "peekViewTitleLabel.foreground":            t["text"],
+            "peekViewTitleDescription.foreground":      t["muted"],
+
+            # Git decorations
+            "gitDecoration.addedResourceForeground":       a["green"],
+            "gitDecoration.modifiedResourceForeground":    a["orange"],
+            "gitDecoration.deletedResourceForeground":     a["red"],
+            "gitDecoration.untrackedResourceForeground":   a["teal"],
+            "gitDecoration.conflictingResourceForeground": a["red"],
+            "gitDecoration.ignoredResourceForeground":     t["muted_dim"],
+
+            # Breadcrumbs
+            "breadcrumb.foreground":                   t["muted"],
+            "breadcrumb.focusForeground":              t["text"],
+            "breadcrumb.activeSelectionForeground":    t["text"],
+            "breadcrumbPicker.background":             v["surface0"],
+
+            # Terminal
+            "terminal.background":                     v["bg"],
+            "terminal.foreground":                     t["fg"],
+            "terminal.ansiBlack":                      v["surface0"],
+            "terminal.ansiRed":                        a["red"],
+            "terminal.ansiGreen":                      a["green"],
+            "terminal.ansiYellow":                     a["yellow"],
+            "terminal.ansiBlue":                       a["blue"],
+            "terminal.ansiMagenta":                    a["purple"],
+            "terminal.ansiCyan":                       a["teal"],
+            "terminal.ansiWhite":                      t["fg"],
+            "terminal.ansiBrightBlack":                v["surface2"],
+            "terminal.ansiBrightRed":                  a["orange"],
+            "terminal.ansiBrightGreen":                brighten(a["green"]),
+            "terminal.ansiBrightYellow":               brighten(a["yellow"]),
+            "terminal.ansiBrightBlue":                 a["indigo"],
+            "terminal.ansiBrightMagenta":              brighten(a["purple"]),
+            "terminal.ansiBrightCyan":                 brighten(a["teal"]),
+            "terminal.ansiBrightWhite":                t["text"],
+            "terminalCursor.foreground":               a["orange"],
+
+            # Bracket pair colorization
+            "editorBracketHighlight.foreground1":       a["yellow"],
+            "editorBracketHighlight.foreground2":       a["orange"],
+            "editorBracketHighlight.foreground3":       a["teal"],
+            "editorBracketHighlight.foreground4":       a["blue"],
+            "editorBracketHighlight.foreground5":       a["purple"],
+            "editorBracketHighlight.foreground6":       a["green"],
+
+            # Focus border & widget shadow
+            "focusBorder":                             a["indigo"] + "80",
+            "widget.shadow":                           v["bg_dark"] + "80",
+
+            # Notifications
+            "notificationCenter.border":               v["surface2"],
+            "notifications.background":                v["surface0"],
+            "notifications.foreground":                t["text"],
+        },
+
+        # ─── Syntax highlighting (TextMate scopes) ──────────────────────
+        "tokenColors": [
+            # Comments
+            {
+                "scope": ["comment", "punctuation.definition.comment"],
+                "settings": {"foreground": t["muted"], "fontStyle": "italic"}
+            },
+            {
+                "scope": ["comment.line.documentation", "comment.block.documentation"],
+                "settings": {"foreground": t["muted_bright"], "fontStyle": "italic"}
+            },
+
+            # Strings
+            {
+                "scope": ["string", "string.quoted"],
+                "settings": {"foreground": a["green"]}
+            },
+            {
+                "scope": ["string.regexp"],
+                "settings": {"foreground": a["red"]}
+            },
+            {
+                "scope": ["string.other.link", "markup.underline.link"],
+                "settings": {"foreground": a["teal"], "fontStyle": "underline"}
+            },
+
+            # Constants
+            {
+                "scope": ["constant", "constant.language", "constant.numeric",
+                           "constant.character", "support.constant"],
+                "settings": {"foreground": a["purple"]}
+            },
+            {
+                "scope": ["constant.language.boolean"],
+                "settings": {"foreground": a["purple"], "fontStyle": "bold"}
+            },
+            {
+                "scope": ["constant.character.escape"],
+                "settings": {"foreground": a["orange"]}
+            },
+
+            # Keywords
+            {
+                "scope": ["keyword", "keyword.control", "keyword.operator.expression",
+                           "keyword.operator.new", "keyword.operator.delete",
+                           "keyword.operator.sizeof",
+                           "storage", "storage.type"],
+                "settings": {"foreground": a["indigo"]}
+            },
+            {
+                "scope": ["keyword.control.conditional", "keyword.control.loop",
+                           "keyword.control.import", "keyword.control.from",
+                           "keyword.control.export", "storage.modifier"],
+                "settings": {"foreground": a["indigo"], "fontStyle": "italic"}
+            },
+            {
+                "scope": ["keyword.control.return", "keyword.control.flow.return",
+                           "keyword.control.exception", "keyword.control.trycatch"],
+                "settings": {"foreground": a["indigo"], "fontStyle": "bold"}
+            },
+
+            # Operators
+            {
+                "scope": ["keyword.operator", "keyword.operator.assignment",
+                           "keyword.operator.arithmetic", "keyword.operator.logical",
+                           "keyword.operator.comparison"],
+                "settings": {"foreground": t["operator"]}
+            },
+
+            # Functions
+            {
+                "scope": ["entity.name.function", "support.function",
+                           "meta.function-call entity.name.function"],
+                "settings": {"foreground": a["blue"]}
+            },
+            {
+                "scope": ["support.function.builtin"],
+                "settings": {"foreground": a["blue"], "fontStyle": "italic"}
+            },
+            {
+                "scope": ["entity.name.function.member",
+                           "support.function.method"],
+                "settings": {"foreground": a["teal"]}
+            },
+            {
+                "scope": ["entity.name.function.macro", "support.function.macro"],
+                "settings": {"foreground": a["purple"], "fontStyle": "bold"}
+            },
+            {
+                "scope": ["entity.name.function.decorator", "meta.decorator",
+                           "punctuation.decorator"],
+                "settings": {"foreground": a["orange"]}
+            },
+
+            # Types
+            {
+                "scope": ["entity.name.type", "entity.name.class",
+                           "support.type", "support.class"],
+                "settings": {"foreground": a["yellow"], "fontStyle": "bold"}
+            },
+            {
+                "scope": ["entity.name.type.primitive", "support.type.primitive",
+                           "storage.type.primitive", "storage.type.built-in",
+                           "support.type.builtin"],
+                "settings": {"foreground": a["yellow"]}
+            },
+            {
+                "scope": ["entity.name.type.parameter", "meta.type.parameters"],
+                "settings": {"foreground": a["purple"], "fontStyle": "italic"}
+            },
+            {
+                "scope": ["entity.name.type.enum"],
+                "settings": {"foreground": a["yellow"]}
+            },
+            {
+                "scope": ["constant.other.enum", "variable.other.enummember"],
+                "settings": {"foreground": a["purple"]}
+            },
+
+            # Constructors
+            {
+                "scope": ["entity.name.function.constructor",
+                           "support.function.constructor"],
+                "settings": {"foreground": a["yellow"], "fontStyle": "bold"}
+            },
+
+            # Namespace / module
+            {
+                "scope": ["entity.name.namespace", "entity.name.module",
+                           "entity.name.package", "support.other.namespace"],
+                "settings": {"foreground": a["yellow"], "fontStyle": "italic"}
+            },
+
+            # Variables
+            {
+                "scope": ["variable", "variable.other.readwrite"],
+                "settings": {"foreground": t["fg"]}
+            },
+            {
+                "scope": ["variable.language", "variable.language.this",
+                           "variable.language.self"],
+                "settings": {"foreground": a["red"], "fontStyle": "italic"}
+            },
+            {
+                "scope": ["variable.parameter", "variable.parameter.function"],
+                "settings": {"foreground": t["text"], "fontStyle": "italic"}
+            },
+            {
+                "scope": ["variable.other.property", "variable.other.object.property",
+                           "variable.other.member", "support.variable.property"],
+                "settings": {"foreground": a["member"]}
+            },
+
+            # Tags (HTML/XML)
+            {
+                "scope": ["entity.name.tag"],
+                "settings": {"foreground": a["red"]}
+            },
+            {
+                "scope": ["entity.name.tag.html", "entity.name.tag.xml"],
+                "settings": {"foreground": a["red"], "fontStyle": "bold"}
+            },
+
+            # Attributes
+            {
+                "scope": ["entity.other.attribute-name"],
+                "settings": {"foreground": a["orange"]}
+            },
+
+            # Punctuation
+            {
+                "scope": ["punctuation", "punctuation.definition",
+                           "punctuation.separator", "punctuation.terminator",
+                           "meta.brace"],
+                "settings": {"foreground": t["subtle"]}
+            },
+            {
+                "scope": ["punctuation.definition.string"],
+                "settings": {"foreground": a["green"]}
+            },
+
+            # Labels
+            {
+                "scope": ["entity.name.label"],
+                "settings": {"foreground": a["teal"]}
+            },
+
+            # Directives / preprocessor
+            {
+                "scope": ["keyword.control.directive", "keyword.preprocessor",
+                           "meta.preprocessor"],
+                "settings": {"foreground": a["purple"]}
+            },
+
+            # Markup (Markdown)
+            {
+                "scope": ["markup.heading", "entity.name.section"],
+                "settings": {"foreground": a["yellow"], "fontStyle": "bold"}
+            },
+            {
+                "scope": ["markup.bold"],
+                "settings": {"foreground": t["text"], "fontStyle": "bold"}
+            },
+            {
+                "scope": ["markup.italic"],
+                "settings": {"foreground": t["text"], "fontStyle": "italic"}
+            },
+            {
+                "scope": ["markup.strikethrough"],
+                "settings": {"foreground": t["muted"], "fontStyle": "strikethrough"}
+            },
+            {
+                "scope": ["markup.inline.raw", "markup.fenced_code"],
+                "settings": {"foreground": a["purple"]}
+            },
+            {
+                "scope": ["markup.list"],
+                "settings": {"foreground": a["teal"]}
+            },
+            {
+                "scope": ["markup.quote"],
+                "settings": {"foreground": t["muted_bright"], "fontStyle": "italic"}
+            },
+            {
+                "scope": ["markup.inserted"],
+                "settings": {"foreground": a["green"]}
+            },
+            {
+                "scope": ["markup.deleted"],
+                "settings": {"foreground": a["red"]}
+            },
+            {
+                "scope": ["markup.changed"],
+                "settings": {"foreground": a["orange"]}
+            },
+
+            # JSON keys
+            {
+                "scope": ["support.type.property-name.json"],
+                "settings": {"foreground": a["blue"]}
+            },
+
+            # CSS
+            {
+                "scope": ["support.type.property-name.css"],
+                "settings": {"foreground": a["blue"]}
+            },
+            {
+                "scope": ["entity.other.attribute-name.class.css",
+                           "entity.other.attribute-name.id.css"],
+                "settings": {"foreground": a["yellow"]}
+            },
+
+            # TOML/YAML keys
+            {
+                "scope": ["keyword.key.toml", "entity.name.tag.yaml"],
+                "settings": {"foreground": a["blue"]}
+            },
+        ],
+
+        # ─── Semantic token colors ──────────────────────────────────────
+        "semanticTokenColors": {
+            "type":                a["yellow"],
+            "type.declaration":    a["yellow"],
+            "class":               a["yellow"],
+            "class.declaration":   a["yellow"],
+            "struct":              a["yellow"],
+            "enum":                a["yellow"],
+            "enumMember":          a["purple"],
+            "interface":           a["yellow"],
+            "typeParameter":       a["purple"],
+            "namespace":           a["yellow"],
+            "function":            a["blue"],
+            "function.declaration": a["blue"],
+            "method":              a["teal"],
+            "method.declaration":  a["teal"],
+            "macro":               a["purple"],
+            "variable":            t["fg"],
+            "variable.readonly":   t["fg"],
+            "parameter":           t["text"],
+            "property":            a["member"],
+            "property.readonly":   a["member"],
+            "keyword":             a["indigo"],
+            "comment":             t["muted"],
+            "string":              a["green"],
+            "number":              a["purple"],
+            "operator":            t["operator"],
+            "decorator":           a["orange"],
+            "builtinType":         a["yellow"],
+            "selfKeyword":         a["red"],
+        },
+    }
+
+    return json.dumps(theme, indent=2) + "\n"
+
+
+def vscode_package_json(palettes):
+    """Generate a VS Code extension package.json listing all themes."""
+    themes = []
+    for palette in palettes:
+        name = palette["name"]
+        for vkey in palette["variants"]:
+            v = palette["variants"][vkey]
+            if vkey == "balanced":
+                fname = name
+            else:
+                fname = f"{name}-{vkey}"
+            themes.append({
+                "label": v["label"],
+                "uiTheme": "vs-dark",
+                "path": f"./themes/{fname}.json"
+            })
+
+    pkg = {
+        "name": "helix-dark-themes",
+        "displayName": "Glyph / Brume / Lull / Grove Dark Themes",
+        "description": "Four dark theme families with cool, balanced, and warm "
+                       "variants. WCAG AA contrast, semantic consistency.",
+        "version": "0.0.1",
+        "publisher": "alex",
+        "engines": {"vscode": "^1.60.0"},
+        "categories": ["Themes"],
+        "contributes": {"themes": themes}
+    }
+    return json.dumps(pkg, indent=2) + "\n"
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
 #  SVG PREVIEW GENERATION
 # ═══════════════════════════════════════════════════════════════════════════════
 
@@ -744,9 +1287,12 @@ if __name__ == "__main__":
     helix_dir = os.path.join(SCRIPT_DIR, "helix")
     preview_dir = os.path.join(SCRIPT_DIR, "previews")
     wezterm_dir = os.path.join(SCRIPT_DIR, "wezterm")
+    vscode_dir = os.path.join(SCRIPT_DIR, "vscode")
+    vscode_themes_dir = os.path.join(vscode_dir, "themes")
     os.makedirs(helix_dir, exist_ok=True)
     os.makedirs(preview_dir, exist_ok=True)
     os.makedirs(wezterm_dir, exist_ok=True)
+    os.makedirs(vscode_themes_dir, exist_ok=True)
 
     for palette in palettes:
         name = palette["name"]
@@ -772,7 +1318,12 @@ if __name__ == "__main__":
             with open(wez_path, "w") as f:
                 f.write(wezterm_theme(palette, vkey))
 
-            print(f"  ✓ {palette['variants'][vkey]['label']}: helix + preview + wezterm")
+            # VS Code color theme
+            vsc_path = os.path.join(vscode_themes_dir, f"{fname}.json")
+            with open(vsc_path, "w") as f:
+                f.write(vscode_theme(palette, vkey))
+
+            print(f"  ✓ {palette['variants'][vkey]['label']}: helix + preview + wezterm + vscode")
 
     # Validation report
     report = generate_report(palettes)
@@ -780,6 +1331,12 @@ if __name__ == "__main__":
     with open(report_path, "w") as f:
         f.write(report)
     print(f"\n  ✓ report.txt")
+
+    # VS Code extension manifest
+    pkg_path = os.path.join(vscode_dir, "package.json")
+    with open(pkg_path, "w") as f:
+        f.write(vscode_package_json(palettes))
+    print(f"  ✓ vscode/package.json")
 
     # Print report summary
     for palette in palettes:
